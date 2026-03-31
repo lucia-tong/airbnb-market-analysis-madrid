@@ -19,16 +19,14 @@ el análisis responde a preguntas concretas:
 ## estructura
 
 ```
-├── run.py                          # script principal
-├── pipeline.py                     # lógica del reporte y métricas
-├── generate_data.py                # generación de datos de prueba
-├── requirements.txt
-├── README.md
-├── airbnb_madrid_conditions.parquet
-├── airbnb_madrid_host.parquet
-├── airbnb_madrid_location.parquet
-├── airbnb_madrid_property.parquet
-└── airbnb_madrid_reviews.parquet
+airbnb-market-analysis-madrid/
+├── data/
+│   └── (Archivos .parquet)          # Datos
+├── airbnb-market-analysis-madrid.ipynb     # EDA
+├── airbnb-market-analysis.pptx      # Presentación de resultados
+├── generate_data.py                 # Script para generar datos de prueba
+└── requirements.txt                 
+
 ```
 
 ---

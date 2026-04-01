@@ -2,7 +2,6 @@
 
 Un script en Python para explorar el mercado de alquiler turístico en Madrid y encontrar el rango de precio competitivo para un anfitrión nuevo, sin tener que filtrar a mano cada vez que cambien los datos.
 
----
 
 ## qué hace
 
@@ -14,7 +13,6 @@ el análisis responde a preguntas concretas:
 - ¿la política de cancelación afecta al precio?
 - ¿qué amenities están asociados a precios más altos?
 
----
 
 ## estructura
 
@@ -29,7 +27,6 @@ airbnb-market-analysis-madrid/
 
 ```
 
----
 
 ## cómo ejecutarlo
 
@@ -54,7 +51,6 @@ python run.py
 
 los gráficos se guardan como png en la raíz: `plot_precio_distribucion.png`, `plot_precio_barrio.png`, `plot_politica_cancelacion.png`, `plot_amenities.png`.
 
----
 
 ## métricas que calcula
 
@@ -68,12 +64,9 @@ los gráficos se guardan como png en la raíz: `plot_precio_distribucion.png`, `
 - barrio más caro (mediana): Moncloa - Aravaca
 - barrio más barato (mediana): Puente de Vallecas
 
----
 
 ## stack
 
-`pandas` · `pyarrow` · `matplotlib` · `seaborn` · `numpy`
-
----
+pandas · pyarrow · matplotlib · seaborn · numpy
 
 *entregable 2 — análisis de datos · dual máster en data & ai · nuclio digital school (euneiz)*

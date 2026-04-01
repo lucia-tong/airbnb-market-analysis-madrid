@@ -68,5 +68,3 @@ los gráficos se guardan como png en la raíz: `plot_precio_distribucion.png`, `
 ## stack
 
 pandas · pyarrow · matplotlib · seaborn · numpy
-
-*entregable 2 — análisis de datos · dual máster en data & ai · nuclio digital school (euneiz)*

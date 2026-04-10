@@ -1,70 +1,72 @@
-# Análisis EDA de precios Airbnb Madrid para identificar el segmento de mercado óptimo
+# Airbnb Madrid Price EDA: Identifying the Optimal Market Segment
 
-Un script en Python para explorar el mercado de alquiler turístico en Madrid y encontrar el rango de precio competitivo para un anfitrión nuevo, sin tener que filtrar a mano cada vez que cambien los datos.
+A Python-based exploratory data analysis (EDA) tool designed to scan the Madrid short-term rental market. It identifies competitive pricing ranges for new hosts by automating the filtering and analysis of raw data.
 
+## Key Features
 
-## qué hace
+* Data Integration: Loads and merges five distinct datasets (Conditions, Host, Location, Property, and Reviews).
+  
+* Automated Pipeline: Cleans missing values and applies target segment filters:
+     - Price: €50 – €200
+     - Capacity: 1–2 bedrooms
+     - Availability: Minimum stay ≤ 7 nights
+       
+* Business Insights: The analysis answers critical strategic questions:
+     - What is the median market price for similar properties?
+     - Which neighborhoods are the most and least expensive within this segment?
+     - Does the cancellation policy correlate with higher pricing?
+     - Which amenities are associated with premium price points?
 
-carga los cinco archivos de datos de Airbnb Madrid (condiciones, host, ubicación, propiedad y reseñas), los une, limpia los nulos y aplica los filtros del segmento objetivo (precio entre 50€ y 200€, 1–2 habitaciones, mínimo de noches ≤ 7). sobre ese segmento calcula las métricas clave y genera cuatro gráficos listos para usar.
-
-el análisis responde a preguntas concretas:
-- ¿cuál es el precio mediano del mercado para propiedades similares?
-- ¿qué barrios son más caros y cuáles más baratos dentro del segmento?
-- ¿la política de cancelación afecta al precio?
-- ¿qué amenities están asociados a precios más altos?
-
-
-## estructura
+## Project Structure
 
 ```
 airbnb-market-analysis-madrid/
 ├── data/
-│   └── (Archivos .parquet)          # Datos
+│   └── (Archivos .parquet)          # Raw data
 ├── airbnb-market-analysis-madrid.ipynb     # EDA
-├── airbnb-market-analysis.pptx      # Presentación de resultados
-├── generate_data.py                 # Script para generar datos de prueba
+├── airbnb-market-analysis.pptx      # Results Presentation
+├── generate_data.py                 # Mock data generation script
 └── requirements.txt                 
 
 ```
 
 
-## cómo ejecutarlo
-
-instalar dependencias:
+## Installation & Usage
 
 ```
 pip install -r requirements.txt
-```
-
-con los datos reales (los cinco parquets en la raíz):
-
-```
 python run.py
 ```
 
-si no tienes los datos, genera una muestra de prueba primero:
+Run with mock data (if real data is unavailable):
 
 ```
 python generate_data.py
 python run.py
 ```
 
-los gráficos se guardan como png en la raíz: `plot_precio_distribucion.png`, `plot_precio_barrio.png`, `plot_politica_cancelacion.png`, `plot_amenities.png`.
+Output: The script generates four analytical charts saved as .png files: plot_price_distribution.png, plot_price_neighborhood.png, plot_cancellation_policy.png, and plot_amenities.png.
 
+## Key Metrics & Findings
 
-## métricas que calcula
+* Dataset Size: 21,020 total properties.
 
-- total de propiedades en el dataset: 21.020
-- propiedades en el segmento objetivo: 9.096
-- precio mediano global: 65 €/noche
-- precio mediano en segmento (50–200€): 79 €/noche
-- precio medio en segmento: 88,72 €/noche
-- % de superhosts en el segmento: 24,2%
-- rating medio de reseñas: 92,5 / 100
-- barrio más caro (mediana): Moncloa - Aravaca
-- barrio más barato (mediana): Puente de Vallecas
+* Marget Segment: 9,096 properties identified.
 
+* Global Median Price: €65/night.
 
-## stack
+* Segment Median Price (€50–200): €79/night.
 
-pandas · pyarrow · matplotlib · seaborn · numpy
+* Segment Mean Price: €88.72/night.
+
+* Superhost Presence: 24.2% within the segment.
+
+* Average Review Rating: 92.5 / 100.
+
+* Most Expensive Neighborhood (Median): Moncloa - Aravaca.
+
+* Most Affordable Neighborhood (Median): Puente de Vallecas.
+
+## Tech Stack
+
+Pandas · Pyarrow · Matplotlib · Seaborn · Numpy
